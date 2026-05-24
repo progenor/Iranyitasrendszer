@@ -1,0 +1,229 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#endif //_WIN32\r\n"
+    "#include ""res\\MotorControl.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""         // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDR_MAINFRAME           ICON                    "res\\MotorControl.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOG 0, 0, 235, 55
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About MotorControl"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,11,17,20,20
+    LTEXT           "MotorControl Version 1.0",IDC_STATIC,40,10,119,8,SS_NOPREFIX
+    LTEXT           "Copyright (C) 2005",IDC_STATIC,40,25,119,8
+    DEFPUSHBUTTON   "OK",IDOK,178,7,50,14,WS_GROUP
+END
+
+IDD_MOTORCONTROL_DIALOG DIALOGEX 0, 0, 354, 242
+STYLE DS_SETFONT | DS_MODALFRAME | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "Motor Control Lab"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    EDITTEXT        IDC_EDIT_FREQUENCY,15,178,61,14,ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    EDITTEXT        IDC_EDIT_VELOCITY,167,180,61,14,ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    EDITTEXT        IDC_EDIT_POSITION,91,179,61,14,ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    EDITTEXT        IDC_EDIT_COMMAND,257,181,61,14,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "        ENCODER FREQUENCY IN [Hz]",IDC_STATIC_FREQ,13,158,68,19
+    LTEXT           "VELOCITY [rad/sec]",IDC_STATIC_VELOCITY,162,168,73,9
+    LTEXT           "POSITION [mrad]",IDC_STATIC_POSITION,93,167,56,9
+    LTEXT           "COMMMAND   SIGNAL [mV]",IDC_STATIC_COMMAND,262,161,48,18
+    EDITTEXT        IDC_EDIT_ACCELERATION_REF,257,214,61,14,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "                DESIRED        ACCELERATION [mrad/sec^2]",IDC_STATIC_ACCELERATION_DES,239,196,102,18
+    EDITTEXT        IDC_EDIT_VELOCITY_REF,167,215,61,14,ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EDIT_POSITION_REF,91,214,61,14,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "          DESIRED VELOCITY [rad/sec]",IDC_STATIC_VELOCITY_DES,162,197,71,17
+    LTEXT           "    DESIRED POSITION [rad]",IDC_STATIC_POSITION_DES,93,196,58,17
+    EDITTEXT        IDC_EDIT_REALTIME,15,214,61,14,ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    LTEXT           " REAL TIME [msec]",IDC_STATIC_REALTIME,13,199,68,11
+    CONTROL         "Slider1",IDC_SLIDER_KP,"msctls_trackbar32",WS_TABSTOP,28,52,147,17
+    CONTROL         "Slider1",IDC_SLIDER_TD,"msctls_trackbar32",WS_TABSTOP,26,122,145,23
+    CONTROL         "Slider1",IDC_SLIDER_TI,"msctls_trackbar32",WS_TABSTOP,28,87,145,24
+    LTEXT           "CONTROLLER PARAMETERS",IDC_STATIC,50,19,103,8
+    LTEXT           "KP",IDC_STATIC,15,55,10,8
+    LTEXT           "TI",IDC_STATIC,15,90,8,8
+    LTEXT           "TD",IDC_STATIC,15,126,14,10
+    EDITTEXT        IDC_EDIT_KP,177,52,39,13,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_EDIT_TI,177,87,39,13,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_EDIT_TD,177,128,39,13,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "CONTROLLER SETTINGS",IDC_STATIC,241,19,91,8
+    CONTROL         "ENABLE CONTROL",IDC_CHECK_ENABLECONTROL,"Button",BS_AUTOCHECKBOX | BS_PUSHLIKE | WS_TABSTOP,230,38,107,16
+    CONTROL         "Slider1",IDC_SLIDER_SELECTCONTROL,"msctls_trackbar32",TBS_AUTOTICKS | TBS_VERT | TBS_BOTH | WS_TABSTOP,227,79,20,77
+    LTEXT           "2. VELOCITY CONTROL",IDC_STATIC,257,104,83,11
+    LTEXT           "4. TRACKING CONTROL",IDC_STATIC,256,142,91,11
+    LTEXT           "1. OPEN LOOP TEST",IDC_STATIC,257,84,76,11
+    LTEXT           "3. POSITION CONTROL",IDC_STATIC,257,124,84,11
+    PUSHBUTTON      "RESET POSITION",IDC_RESET_BUTTON,230,62,108,16
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "MotorControl MFC Application"
+            VALUE "FileVersion", "1, 0, 0, 1"
+            VALUE "InternalName", "MotorControl"
+            VALUE "LegalCopyright", "Copyright (C) 2005"
+            VALUE "OriginalFilename", "MotorControl.EXE"
+            VALUE "ProductName", "MotorControl Application"
+            VALUE "ProductVersion", "1, 0, 0, 1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 228
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 48
+    END
+
+    IDD_MOTORCONTROL_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 347
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 234
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_ABOUTBOX            "&About MotorControl..."
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#endif //_WIN32
+#include "res\MotorControl.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"         // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

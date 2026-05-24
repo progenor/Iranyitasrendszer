@@ -1,0 +1,90 @@
+    ANALOGUE IN
+	
+		VARIABLES
+	
+			NationalInstruments.DAQmx.Task AInTask = new NationalInstruments.DAQmx.Task();
+			AnalogSingleChannelReader getAIn;
+	
+		INITIALIZATION
+		
+			AInTask.AIChannels.CreateVoltageChannel("Dev0/ai0", "AIn", AITerminalConfiguration.Rse, -10.0, 10.0, AIVoltageUnits.Volts);
+			getAIn = new AnalogSingleChannelReader(AInTask.Stream);
+	
+		READ/WRITE FUNCTION
+		
+			double Voltage_IN = getAIn.ReadSingleSample();
+
+	ANALOGUE OUT
+		
+		VARIABLES
+	
+		    NationalInstruments.DAQmx.Task AOutTask = new NationalInstruments.DAQmx.Task();
+			AnalogSingleChannelWriter setAOut;
+	
+		INITIALIZATION
+		
+			AOutTask.AOChannels.CreateVoltageChannel("Dev0/ao0", "AOut", 0.0, 10.0, AOVoltageUnits.Volts);
+			setAOut = new AnalogSingleChannelWriter(AOutTask.Stream);
+	
+		READ/WRITE FUNCTION
+		
+			setAOut.WriteSingleSample(true, AOut_Val);
+		
+	DIGITAL IN
+	
+		VARIABLES
+	
+			NationalInstruments.DAQmx.Task DInTask = new NationalInstruments.DAQmx.Task();
+			DigitalSingleChannelReader getDIn;
+	
+		INITIALIZATION
+		
+			DInTask.DIChannels.CreateChannel("Dev0/port1", "DIn", ChannelLineGrouping.OneChannelForAllLines);
+			getDIn = new DigitalSingleChannelReader(DInTask.Stream);
+	
+		READ/WRITE FUNCTION
+		
+			Int32 DigitalIn_Val = getDIn.ReadSingleSamplePortByte();
+
+	DIGITAL OUT
+		
+		VARIABLES
+	
+			NationalInstruments.DAQmx.Task DOutTask = new NationalInstruments.DAQmx.Task();
+			DigitalSingleChannelWriter setDOut;
+	
+		INITIALIZATION
+		
+			DOutTask.DOChannels.CreateChannel("Dev0/port0", "DOut", ChannelLineGrouping.OneChannelForAllLines);
+			setDOut = new DigitalSingleChannelWriter(DOutTask.Stream);		
+	
+		READ/WRITE FUNCTION
+		
+			setDOut.WriteSingleSamplePort(true, DOut_Val);
+		
+	COUNTER IN
+			
+		VARIABLES
+	
+			NationalInstruments.DAQmx.Task CInTask = new NationalInstruments.DAQmx.Task();
+			CounterSingleChannelReader getCIn;
+	
+		INITIALIZATION
+		
+			CInTask.CIChannels.CreateCountEdgesChannel("Dev0/ctr0", "CIn", CICountEdgesActiveEdge.Rising, 0, CICountEdgesCountDirection.Up);
+			getCIn = new CounterSingleChannelReader(CInTask.Stream);
+			CInTask.Start();
+	
+		READ/WRITE FUNCTION
+			  
+			UInt32 Counter_In = getCIn.ReadSingleSampleUInt32();
+		
+
+	
+		 
+		
+		 
+		 
+		 
+		 
+		 

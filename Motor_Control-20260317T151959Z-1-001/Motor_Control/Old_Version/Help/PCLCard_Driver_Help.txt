@@ -1,0 +1,103 @@
+
+   ADVANTECH CARD FUNCTIONS AND VARIABLES FOR MOTOR CONTROL LAB
+
+
+
+1. ######### OPEN AND CLOSE DRIVER ##########
+
+LONG DriverHandle;
+
+DRV_DeviceOpen(DeviceNum, (LONG far *)&DriverHandle)
+ // DeviceNum - The numuber of the PCL card in the PC
+
+DRV_DeviceClose((LONG far *)&DriverHandle)
+
+
+
+
+
+
+2. #########  ANALOG OUT CONFIGURATION ############
+
+PT_AOConfig variable;
+
+variable.chan = ; 	// the output channel
+variable.RefSrc = ; 	// reference source: internal (0) or external (1)
+variable.MaxValue = ;  	// max.reference voltage (Volt)
+variable.MinValue = ;  	// min.reference voltage (Volt)
+
+DRV_AOConfig(DriverHandle, (LPT_AOConfig)&variable);
+
+
+
+
+
+
+3. #########  ANALOG OUT  ############
+
+PT_AOVoltageOut	variable;
+
+variable.chan = ;                // the output channel
+variable.OutputValue = (FLOAT) ; // floating-point value to send out (Volt)
+
+DRV_AOVoltageOut(DriverHandle, (LPT_AOVoltageOut)&variable);
+
+
+
+
+
+
+4. ########## FREQUENCY CONFIGURATION ###########
+
+PT_CounterFreqStart	variable;
+
+variable.counter = ;    // counter number
+variable.GatePeriod = ; // gating period in seconds for AMD Am9513A
+variable.GateMode = ;   // gating mode to be used for AMD Am9513A
+
+DRV_CounterFreqStart(DriverHandle, (LPT_CounterFreqStart)&variable);
+
+
+
+
+
+
+5. ########## FREQUENCY IN ###########
+
+PT_CounterFreqRead  variable;
+
+variable.counter = ; 		 // counter number
+variable.freq = (FLOAT far *)& ; // current frequency returned
+
+DRV_CounterFreqRead(DriverHandle, (LPT_CounterFreqRead)&variable);
+
+
+
+
+
+
+6. ######### DIGITAL IN ########################
+
+PT_DioReadBit	variable;
+
+variable.port = ;  // the digital port number
+variable.bit = ;   // the bit number
+variable.state = (USHORT far *)& ; // digital logic state
+
+DRV_DioReadBit(DriverHandle, (LPT_DioReadBit)&variable);
+
+
+
+
+
+
+7. ######### DIGITAL OUT ########################
+
+PT_DioWriteBit	variable;
+
+variable.port = ; 	// the digital port number
+variable.bit = ; 	// the bit number
+variable.state = ; 	// new digital logic state
+
+DRV_DioWriteBit(DriverHandle, (LPT_DioWriteBit)&variable);
+
